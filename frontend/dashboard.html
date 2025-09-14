@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Scholarship Finder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <h1>🎓 Scholarship Finder</h1>
+    </div>
+    <div class="nav-right">
+      <span id="userGreeting"></span>
+      <button onclick="logout()" class="nav-btn">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <h2>Welcome to your dashboard</h2>
+    <p>Select your field and category to find relevant scholarships.</p>
+
+    <div class="filters">
+      <select id="fieldSelect">
+        <option value="Engineering">Engineering</option>
+        <!-- Add more fields if needed -->
+      </select>
+
+      <select id="categorySelect">
+        <option value="">Select Category</option>
+        <option value="OBC">OBC</option>
+        <option value="SC">SC</option>
+        <option value="ST">ST</option>
+        <option value="EBC">EBC</option>
+        <option value="Open">Open</option>
+      </select>
+
+      <button id="searchBtn" class="btn">Search Scholarships</button>
+    </div>
+  </main>
+
+  <section id="results" class="grid"></section>
+
+
+
+  <script>
+    const token = localStorage.getItem("token");
+    const user = localStorage.getItem("user");
+
+    if (!token || !user || token === "undefined" || user === "undefined") {
+      alert("Please login first.");
+      window.location.href = "login.html";
+    }
+
+    const parsedUser = JSON.parse(user);
+    document.getElementById("userGreeting").textContent = `Welcome, ${parsedUser.name}`;
+
+    document.getElementById("searchBtn").addEventListener("click", async () => {
+      const field = document.getElementById("fieldSelect").value;
+      const category = document.getElementById("categorySelect").value;
+       const container = document.getElementById("results");
+        container.innerHTML = ""; // Clear previous results
+      try {
+        const res = await fetch(`http://localhost:4000/api/scholarships?field=${field}&category=${category}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        const data = await res.json();
+        
+         if (!Array.isArray(data)) throw new Error("Invalid response format");
+        if (data.length === 0) {
+          container.innerHTML = `<p>No scholarships found for ${category} in ${field}.</p>`;
+          return;
+        }
+
+        container.innerHTML = data.map(s => `
+          <div class="card">
+            <h4>${s.title}</h4>
+            <p><strong>Country:</strong> ${s.country}</p>
+            <p><strong>Level:</strong> ${s.level}</p>
+            <p><strong>Deadline:</strong> ${new Date(s.deadline).toLocaleDateString()}</p>
+            <a href="${s.link}" target="_blank" class="button">Apply Now</a>
+          </div>
+        `).join("");
+      } catch (err) {
+        console.error(err);
+        alert("Failed to load scholarships.");
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    }
+    fetch(`http://localhost:4000/api/scholarships?field=${field}&category=${category}`, {
+  headers: { Authorization: `Bearer ${token}` }
+});
+
+  </script>
+</body>
+</html>
