@@ -1,197 +1,225 @@
-/* === Base Styles === */
-body {
-  margin: 0;
-  font-family: "Segoe UI", sans-serif;
-  background-color: #f9fafb;
-  color: #1f2937;
+/* style.css */
+
+:root {
+  --primary: #2b7a78;
+  --accent: #3aafa9;
+  --light: #def2f1;
+  --dark: #17252a;
+  --error: #ff4d4d;
+  --font: 'Segoe UI', sans-serif;
 }
 
-/* === Navbar === */
+body {
+  margin: 0;
+  font-family: var(--font);
+  background-color: var(--light);
+  color: var(--dark);
+}
+
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #2563eb;
+  background-color: var(--dark);
   color: white;
   padding: 1rem 2rem;
 }
 
-.nav-left h1,
-.nav-left h2 {
+.nav-left h1 {
   margin: 0;
+  font-size: 1.5rem;
 }
 
-.nav-btn {
+.nav-right .nav-btn {
   margin-left: 1rem;
   color: white;
   text-decoration: none;
-  font-weight: bold;
+  background-color: var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background 0.3s;
 }
 
-/* === Hero Section (Home Page) === */
+.nav-right .nav-btn:hover {
+  background-color: var(--primary);
+}
+
 .hero {
   text-align: center;
-  padding: 5rem 2rem;
-  background: linear-gradient(to right, #2563eb, #1e40af);
+  padding: 4rem 2rem;
+  background: linear-gradient(to right, var(--accent), var(--primary));
   color: white;
 }
 
-.hero h1 {
-  font-size: 3rem;
+.hero h2 {
+  font-size: 2rem;
   margin-bottom: 1rem;
 }
 
-.hero p {
-  font-size: 1.2rem;
-  max-width: 600px;
-  margin: 0 auto 2rem;
-}
-
 .cta-btn {
+  display: inline-block;
+  margin-top: 1rem;
   padding: 0.75rem 1.5rem;
   background-color: white;
-  color: #2563eb;
-  border-radius: 6px;
+  color: var(--primary);
+  border-radius: 5px;
   text-decoration: none;
   font-weight: bold;
+  transition: background 0.3s;
 }
 
-/* === Footer === */
-footer {
-  text-align: center;
-  padding: 1rem;
-  background-color: #e5e7eb;
-  font-size: 0.9rem;
+.cta-btn:hover {
+  background-color: var(--light);
 }
 
-/* === Dashboard Page === */
-.dashboard {
-  text-align: center;
+.auth-container {
+  max-width: 400px;
+  margin: 5rem auto;
+  background-color: white;
   padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-container button:hover {
+  background-color: var(--accent);
+}
+
+.error {
+  color: var(--error);
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.dashboard {
+  padding: 2rem;
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.filters select, .filters button {
+  padding: 0.75rem;
+  border-radius: 5px;
+  border: 1px solid var(--accent);
 }
 
 .btn {
-  padding: 0.75rem 1.5rem;
-  background-color: #2563eb;
+  background-color: var(--primary);
   color: white;
   border: none;
-  border-radius: 6px;
-  font-weight: bold;
   cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--accent);
 }
 
 .grid {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.5rem;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   padding: 2rem;
 }
 
 .card {
-  background: white;
+  background-color: white;
   padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  text-align: left;
 }
 
 .card h4 {
-  margin: 0 0 0.5rem;
-  color: #2563eb;
+  margin-top: 0;
+  color: var(--primary);
 }
 
-.button {
+.card .button {
   display: inline-block;
-  margin-top: 0.5rem;
+  margin-top: 1rem;
   padding: 0.5rem 1rem;
-  background: #2563eb;
+  background-color: var(--accent);
   color: white;
-  border-radius: 6px;
   text-decoration: none;
-  font-weight: bold;
+  border-radius: 5px;
 }
 
-/* === Auth Pages (Login & Signup) === */
-.auth-page {
+.card .button:hover {
+  background-color: var(--primary);
+}
+* {
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.nav-btn:hover,
+.cta-btn:hover,
+.btn:hover,
+.button:hover {
+  transform: translateY(-2px);
+}
+.features {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #f4f6f9;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: var(--light);
 }
 
-.auth-container {
-  background-color: white;
-  padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  width: 100%;
-  max-width: 400px;
+.feature-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  width: 250px;
   text-align: center;
 }
 
-.auth-container h2 {
-  margin-bottom: 1.5rem;
-  color: #2563eb;
-}
-
-.auth-container form {
-  display: flex;
-  flex-direction: column;
-}
-
-.auth-container input {
-  padding: 0.75rem;
-  margin-bottom: 1rem;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 1rem;
-}
-
-.auth-container button {
-  padding: 0.75rem;
-  background-color: #2563eb;
+.testimonials {
+  background-color: var(--accent);
   color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+  padding: 2rem;
+  text-align: center;
 }
 
-.auth-container button:hover {
-  background-color: #1e40af;
-}
-
-.auth-container p {
+.testimonials blockquote {
+  font-style: italic;
   margin-top: 1rem;
-  font-size: 0.95rem;
 }
 
-.auth-container a {
-  color: #2563eb;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.auth-container a:hover {
-  text-decoration: underline;
-}
-
-.error {
-  color: #dc2626;
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-.auth-container h2 {
-  margin-bottom: 1.5rem;
-  color: #2563eb;
-  text-align: center; /* ✅ Ensures title is centered */
-}
-.auth-page {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #f4f6f9;
-}
 
